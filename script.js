@@ -255,7 +255,7 @@ if (path === 'shop.html') {
         <p class="nd-purchase-note">Price, size selection and final order total are shown at secure checkout.</p>
         <p class="nd-purchase-note">Made to order. Confirm your jacket size, leggings size, and delivery information on the Square checkout page before paying.</p>
         ${trackSetCheckoutReady
-          ? `<a class="nd-primary nd-purchase-btn" href="${escapeHtml(TRACK_SET_SQUARE_ITEM_URL)}">Buy Now · Secure Checkout ↗</a>`
+          ? `<a class="nd-primary nd-purchase-btn" href="${escapeHtml(TRACK_SET_SQUARE_ITEM_URL)}">Buy Now · Secure Checkout</a>`
           : `<p class="nd-purchase-note">Ordering will open when the secure checkout link is connected.</p>`}
         <p class="nd-legal">Design visualization shown. Please review the product details and shipping estimate at checkout.</p>
       ` : `<div class="nd-status">Explore the design</div>
@@ -314,7 +314,7 @@ if (path === 'shop.html') {
         checkout.href = paymentUrl;
         checkout.target = '_blank';
         checkout.rel = 'noopener noreferrer';
-        checkout.textContent = 'Buy Now ↗';
+        checkout.textContent = 'Buy Now';
       }
       const note = card.querySelector('.stock-note');
       if (note) note.textContent = 'Secure Square checkout · Sizes and pricing at checkout';
@@ -361,7 +361,7 @@ if (path === 'shop.html') {
     section.id = 'big9-launch-link';
     section.setAttribute('aria-label', 'Shop BIG 9');
     section.style.cssText = 'background:#11120f;border-block:1px solid #806b4a;color:#f3e8d3;padding:42px 6vw;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px';
-    section.innerHTML = '<div><span style="display:block;font:600 10px Arial,sans-serif;letter-spacing:.22em;color:#bfa172;text-transform:uppercase;margin-bottom:12px">NOLA EDITION · NINTH WARD</span><strong style="font:400 clamp(30px,4.5vw,56px)/1 Georgia,serif">The BIG 9 Collection</strong><p style="font:14px/1.7 Georgia,serif;color:#c8b9a1;margin:12px 0 0">Rooted in the Ninth Ward. Built to carry the culture.</p></div><a href="big-9.html" style="display:inline-flex;padding:16px 24px;background:#f3e8d3;color:#15130e;font:600 11px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;text-decoration:none">Shop BIG 9 ↗</a>';
+    section.innerHTML = '<div><span style="display:block;font:600 10px Arial,sans-serif;letter-spacing:.22em;color:#bfa172;text-transform:uppercase;margin-bottom:12px">NOLA EDITION · NINTH WARD</span><strong style="font:400 clamp(30px,4.5vw,56px)/1 Georgia,serif">The BIG 9 Collection</strong><p style="font:14px/1.7 Georgia,serif;color:#c8b9a1;margin:12px 0 0">Rooted in the Ninth Ward. Built to carry the culture.</p></div><a href="big-9.html" style="display:inline-flex;padding:16px 24px;background:#f3e8d3;color:#15130e;font:600 11px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;text-decoration:none">Shop BIG 9</a>';
     main.insertBefore(section, main.firstElementChild);
   }
 })();
