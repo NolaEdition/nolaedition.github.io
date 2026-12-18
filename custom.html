@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="custom.css">
 <style>
 .custom-showcase{background:#ebe4d8;padding:74px 0;color:#191916}.custom-showcase-inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}.custom-showcase-media{background:#1b1d1b;padding:22px;display:block}.custom-showcase-media img{width:100%;aspect-ratio:4/3;object-fit:contain}.custom-showcase h2{font-family:Georgia,serif;font-weight:normal;font-size:clamp(39px,5vw,76px);line-height:1.04;letter-spacing:-.035em;margin:19px 0}.custom-showcase p{font:16px/1.85 Georgia,serif;color:#5e564b;max-width:530px}.custom-showcase-link{display:inline-block;font:600 10px/1.6 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid #9b7645;margin-top:30px;padding-bottom:9px}.custom-showcase-link:hover{text-decoration:none;border-color:#111}@media(max-width:750px){.custom-showcase{padding:55px 0}.custom-showcase-inner{grid-template-columns:1fr}.custom-showcase h2{font-size:48px}.custom-hero-copy .btn{margin-top:10px}}
+.quote-email-fallback a{color:inherit;text-decoration:underline;overflow-wrap:anywhere}.quote-output .quote-email-send{display:block;width:fit-content;max-width:100%;padding:12px 16px;margin:12px 0;background:#d6bd8c;color:#17140f;font:600 14px/1.4 Arial,sans-serif;text-decoration:none;border-radius:2px}.quote-output .quote-email-send:focus-visible,.quote-email-fallback a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 </style></head>
 <body class="brand-custom">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -54,10 +55,10 @@
     <div class="form-row two"><label>Date Needed<input name="deadline" type="date" required></label><label>Delivery<select name="delivery" required><option value="">Select one</option><option>Pickup</option><option>Shipping</option></select></label></div>
     <label>Shipping Address <span>(if applicable)</span><textarea name="address" rows="2" autocomplete="street-address"></textarea></label>
     <label class="file-label">Artwork File <span>(optional)</span><input name="artworkFile" type="file" accept=".png,.jpg,.jpeg,.pdf,.svg,.ai,.eps"></label>
-    <label class="policy-check"><input type="checkbox" name="policy" required> I understand that submitting this form is a quote request, not a confirmed order. Production begins only after quote acceptance, 50% deposit and written proof approval.</label>
+    <label class="policy-check"><input type="checkbox" name="policy" required> I understand that sending a quote request does not confirm an order. Production begins only after quote acceptance, 50% deposit and written proof approval.</label>
     <button class="custom-submit" type="submit">Prepare Quote Request</button>
-    <p class="form-note">Your request will be formatted below so it can be sent to NOLA EDITION CUSTOM.</p>
-    <div class="quote-output" id="quote-output" hidden><div class="quote-output-head"><strong>Quote Request Ready</strong><button type="button" id="copy-quote">Copy Request</button></div><pre id="quote-summary"></pre><p>Keep any artwork file ready to send with your request.</p></div>
+    <p class="form-note">Nothing is sent when you prepare the request. <span class="quote-email-fallback">You can also email <a id="quote-contact" href="mailto:nolaedition@gmail.com">nolaedition@gmail.com</a> directly.</span></p>
+    <div class="quote-output" id="quote-output" hidden><div class="quote-output-head"><strong>Quote Request Ready to Send</strong><button type="button" id="copy-quote">Copy Request</button></div><a class="quote-email-send" id="email-quote" href="mailto:nolaedition@gmail.com">Open email to send</a><p>Tap Send in your email app. Attach artwork there; this form does not upload files.</p><pre id="quote-summary"></pre><p class="quote-email-fallback">If your email app doesn’t open, copy the request and send it to <a href="mailto:nolaedition@gmail.com">nolaedition@gmail.com</a>.</p></div>
   </form></div></section>
 
   <section class="custom-policies"><div class="custom-shell"><div class="brand-eyebrow">Order Standards</div><h2>Simple rules. Clean production.</h2><div class="policy-grid"><p><strong>No customer-supplied garments.</strong> We source the garments so quality and production stay consistent.</p><p><strong>No same-day rush promises.</strong> Rush work is accepted only when production capacity allows it.</p><p><strong>Approval means approval.</strong> Changes after written proof approval may create additional cost or delay.</p><p><strong>Rights matter.</strong> Customers must have permission to reproduce submitted logos, photographs and protected artwork.</p></div></div></section>
@@ -70,6 +71,8 @@
   const output = document.getElementById('quote-output');
   const summary = document.getElementById('quote-summary');
   const copyButton = document.getElementById('copy-quote');
+  const emailLink = document.getElementById('email-quote');
+  const emailAddress = document.getElementById('quote-contact').getAttribute('href');
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
@@ -81,7 +84,11 @@
     const file = form.elements.artworkFile.files[0];
     const lines = ['NOLA EDITION CUSTOM — QUOTE REQUEST','',
       'Name: ' + data.get('name'),'Business / Organization: ' + (data.get('organization') || 'N/A'),'Email: ' + data.get('email'),'Phone: ' + (data.get('phone') || 'N/A'),'','Garment: ' + data.get('garment'),'Quantity: ' + data.get('quantity'),'Color: ' + data.get('color'),'Sizes: ' + data.get('sizes'),'Print locations: ' + locations.join(', '),'Artwork: ' + data.get('artwork'),'Names / Numbers: ' + data.get('personalization'),'Artwork file: ' + (file ? file.name : 'None selected'),'','Project details:',data.get('details'),'','Date needed: ' + data.get('deadline'),'Delivery: ' + data.get('delivery'),'Shipping address: ' + (data.get('address') || 'N/A')];
-    summary.textContent = lines.join('\n'); output.hidden = false; output.scrollIntoView({behavior:'smooth',block:'nearest'});
+    summary.textContent = lines.join('\n');
+    const subject = encodeURIComponent('NOLA EDITION CUSTOM Quote Request');
+    const body = encodeURIComponent(lines.join('\r\n'));
+    emailLink.href = emailAddress + '?subject=' + subject + '&body=' + body;
+    output.hidden = false; output.scrollIntoView({behavior:'smooth',block:'nearest'});
   });
   copyButton?.addEventListener('click', async () => { try { await navigator.clipboard.writeText(summary.textContent); copyButton.textContent='Copied'; setTimeout(()=>copyButton.textContent='Copy Request',1600); } catch { const range=document.createRange(); range.selectNodeContents(summary); const selection=window.getSelection(); selection.removeAllRanges(); selection.addRange(range); } });
 })();
